@@ -5,7 +5,9 @@ DiabPredict aims to help people with symptoms of diabetes  to find out the likel
 HTML, CSS, JavaScript, Python, Flask, scikit-learn, pandas, numpy, matplotlib, seaborn, joblib
 
 ## Example
-
+<img width="1470" height="956" alt="photo1" src="https://github.com/user-attachments/assets/00b1f450-9cda-4393-8bca-cf7c650de599" />
+<img width="1470" height="956" alt="photo2" src="https://github.com/user-attachments/assets/e103504c-b0ec-49af-b6f5-76b19614e33e" />
+<img width="1470" height="956" alt="photo3" src="https://github.com/user-attachments/assets/209caab0-63a9-4496-9f32-eda5c527945e" />
 
 ## Installation
 1. Clone the repository:
