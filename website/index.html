@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<script src="script.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Assessment</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>Diabetes Prediction System</h1>
+            </div>
+        </header>
+        <main>
+            <div class="content-wrapper">
+                <div class="input-panel">
+                    <h2> Diabetes Risk Calculator</h2>
+                    <form id="predictionForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="pregnancies">
+                                     Pregnancies
+                                </label>
+                                <input type="number" id="pregnancies" name="pregnancies" min="0" max="20"required>
+                                <span class="hint">Number of times pregnant </span>
+                                <span class="hint">Range 0 - 20 </span>
+                            </div>
+                            <div class="form-group">
+                                <label for="glucose">
+                                     Glucose (mg/dL)
+                                </label>
+                                <input type="number" id="glucose" name="glucose" min="0" max="300" required>
+                                <span class="hint">Normal: 70-140 mg/dL</span>
+                                <span class="hint">Range 0 - 300 </span>
+                            </div>
+                            <div class="form-group">
+                                <label for="bloodpressure">
+                                     Blood Pressure
+                                </label>
+                                <input type="number" id="bloodpressure" name="bloodpressure" min="0" max="200" required>
+                                <span class="hint">Diastolic (mm Hg)</span>
+                                <span class="hint">Range 0 - 200 </span>
+                            </div>
+                            <div class="form-group">
+                                <label for="skinthickness">
+                                     Skin Thickness
+                                </label>
+                                <input type="number" id="skinthickness" name="skinthickness" min="0" max="100" required>
+                                <span class="hint">Triceps fold (mm)</span>
+                                <span class="hint">Range 0 - 100 </span>
+                            </div>
+                            <div class="form-group">
+                                <label for="insulin">
+                                     Insulin
+                                </label>
+                                <input type="number" id="insulin" name="insulin" min="0" max="900" required>
+                                <span class="hint">2-Hour serum (mu U/ml)</span>
+                                <span class="hint">Range 0 - 900 </span>
+                            </div>
+                            <div class="form-group">
+                                <label for="bmi">
+                                     BMI
+                                </label>
+                                <input type="number" step="0.1" id="bmi" name="bmi" min="0" max="70" required>
+                                <span class="hint">Normal Range: 18.5-24.9</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="diabetespedigree">
+                                 Diabetes Pedigree
+                                </label>
+                                <input type="number" step="0.001" id="diabetespedigree" name="diabetespedigree" required>
+                                <span class="hint">Family history function</span>
+                                <span class="hint">Range 0.5 - 1.0 </span>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">
+                                     Age
+                                </label>
+                                <input type="number" id="age" name="age" min="0" max="120" required>
+                                <span class="hint">Age in years</span>
+                            </div>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="submit-btn" id="predictBtn">
+                               Calculate Risk
+                            </button>
+                            <button type="button" class="reset-btn" id="resetBtn">
+                                 Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="results-panel">
+                    <h2>Prediction Results</h2>
+                    <div id="loading" class="loading hidden">
+                        <div class="spinner"></div>
+                    </div>
+                    <div id="resultCard" class="result-card hidden">
+                        <div class="risk-header">
+                            <h3 id="riskLevel">Risk Level</h3>
+                            <div class="risk-score">
+                                <span id="probability">0%</span>
+                                <small>Probability</small>
+                            </div>
+                        </div>
+                        
+                        <div class="risk-meter">
+                            <div class="meter-bar">
+                                <div class="meter-fill" id="meterFill"></div>
+                            </div>
+                            <div class="meter-labels">
+                                <span>Low</span>
+                                <span>Medium</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <div>
+                                    <h4>Prediction</h4>
+                                    <p id="predictionText">-</p>
+                                </div>
+                            </div>
+                                                        
+                            <div class="detail-item">
+                                <div>
+                                    <h4>Recommendations</h4>
+                                    <p id="recommendationText">-</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div>
+                                    <h4>Health Insights</h4>
+                                    <ul id="insightsList"></ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="action-btn" id="printBtn">
+                                Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
